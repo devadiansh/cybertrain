@@ -1,0 +1,11 @@
+# Cybersecurity Course Expansion Pipeline Requirements
+# Python 3.10+ required
+
+# Core dependencies
+python>=3.10
+
+# No external dependencies required for stub implementation
+# Actual implementation would require:
+# requests>=2.31.0
+# tqdm>=4.66.0
+# python-dotenv>=1.0.0

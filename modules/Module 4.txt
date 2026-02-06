@@ -1,0 +1,407 @@
+
+Module 04
+
+Password Cracking Techniques and Countermeasures
+------------------------------------------------
+
+Module Objectives 
+Understanding the Password Cracking and Password Complexity
+Understanding Microsoft Authentication
+Understanding Various Types of Password Attacks
+Overview of Password Cracking Tools
+Understanding Countermeasures against Password Attacks
+
+Module Objectives
+------------------
+Weak password selection has been the most common security weakness faced by organizations and individuals in recent times. Attackers use many sophisticated techniques and tools to crack passwords and gain access to critical systems and networks. An in-depth understanding of password cracking techniques and the corresponding defensive measures can help individuals and organizations create strong password policies and protect personal or corporate information. 
+
+This module starts with an overview of password cracking and password complexity. It provides an insight into various password cracking techniques. Later, the module discusses various password cracking tools and ends with a brief discussion on password cracking countermeasures.
+At the end of this module, you will be able to do the following:
+ Understand the password cracking and password complexity
+ Describe the Microsoft authentication mechanisms
+ Explain various types of password attacks
+ Use different password cracking tools
+ Adopt countermeasures against password cracking attacks
+
+Module Flow
+------------
+
+Discuss Password Cracking Technique
+Discuss Password Cracking Tools
+Discuss Password Cracking Countermeasures
+
+Discuss Password Cracking Techniques
+------------------------------------
+Attackers are discovering new sophisticated password cracking techniques through which even strong passwords are being cracked. This section lays out an overview of password cracking and its complexity. It discusses various types of password attacks. 
+
+Password Cracking
+-----------------
+Password cracking techniques are used to recover passwords from computer systems
+Attackers use password cracking techniques to gain unauthorized access to vulnerable systems
+Most of the password cracking techniques are successful because of weak or easily guessable passwords
+
+Password cracking is the process of recovering passwords from the data transmitted by a computer system or from the data stored in it. The purpose of cracking a password might be to help a user recover a forgotten or lost password, as a preventive measure by system administrators to check for easily breakable passwords, or for use by an attacker to gain unauthorized system access.
+
+Hacking often begins with password-cracking attempts. A password is a key piece of information necessary to access a system. Consequently, most attackers use password-cracking techniques to gain unauthorized access. An attacker may either crack a password manually by guessing it or use automated tools and techniques such as a dictionary or a brute-force method. Most password-cracking techniques are successful because of weak or easily guessable passwords.
+
+
+Password Complexity
+-------------------
+Passwords that contain letters, special characters, and numbers ap1@52
+Passwords that contain only numbers 23698217
+Passwords that contain only special characters &*#@!(%)
+Passwords that contain letters and numbers meet123
+Passwords that contain only letters POTHMYDE
+Passwords that contain only letters and special characters bob@&ba
+Passwords that contain only special characters and numbers 123@$45
+
+Password Complexity
+Password complexity plays a key role in improving security against attacks. It is the most important element that users should ensure while creating a password. The password should not be simple, as such passwords are prone to attacks. The passwords that you choose should always be complex, long, and difficult to remember. The password that you are setting for your account must meet the complexity requirements of the policy setting.
+Password characters should be a combination of alphanumeric characters. Alphanumeric characters consist of letters, numbers, punctuation marks, and mathematical and other conventional symbols.
+See the implementation that follows for the exact characters referred to here:
+ Passwords that contain letters, special characters, and numbers: ap1@52
+ Passwords that contain only numbers: 23698217
+ Passwords that contain only special characters: &*#@!(%)
+ Passwords that contain letters and numbers: meet123
+ Passwords that contain only letters: POTHMYDE
+ Passwords that contain only letters and special characters: bob@&ba
+ Passwords that contain only special characters and numbers: 123@$45
+ Passwords that contain only uppercase and lowercase letters, such as: RuNnEr
+ Passwords that contain more than 20 characters comprising a phrase: such as Hardtocrackveryeasily
+ Passwords that contain shortcut codes or acronyms, such as L8r_L8rNot2day (i.e., later, later, not today)
+ Passwords that contain frequently used words specifying websites, such as ABT2_uz_AMZ! (i.e., about to use Amazon!)
+ Passwords that contain the first letters of words of a long sentence, such as TffcievwMi16wiwdm5g (i.e., the first foreign country I ever visited was Mexico in 2016 when I was doing my 5th grade)
+
+Microsoft Authentication
+------------------------
+Security Accounts Manager (SAM) Database:
+Windows stores user passwords in SAM, or in the Active Directory database in domains
+Passwords are never stored in clear text and are hashed, and the results are stored in the SAM
+
+NTLM Authentication:
+The NTLM authentication protocol types are as follows: NTLM authentication protocol and LM authentication protocol
+These protocols store the user’s password in the SAM database using different hashing methods
+
+Kerberos Authentication:
+Microsoft has upgraded its default authentication protocol to Kerberos which provides a stronger authentication for client/server applications than NTLM
+
+Microsoft Authentication
+When users log in to a Windows computer, a series of steps are performed for user authentication. The Windows OS authenticates its users with the help of three mechanisms (protocols) provided by Microsoft.
+
+ Security Accounts Manager (SAM) Database
+Windows uses the Security Accounts Manager (SAM) database or Active Directory Database to manage user accounts and passwords in hashed format (a one-way hash). The system does not store the passwords in plaintext format but in a hashed format, to protect them from attacks. The system implements the SAM database as a registry file, and the Windows kernel obtains and keeps an exclusive filesystem lock on the SAM file. As this file consists of a filesystem lock, this provides some measure of security for the storage of passwords.
+
+It is not possible to copy the SAM file to another location in the case of online attacks. Because the system locks the SAM file with an exclusive filesystem lock, a user cannot copy or move it while Windows is running. The lock does not release until the system
+throws a blue screen exception, or the OS has shut down. However, to make the password hashes available for offline brute-force attacks, attackers can dump the on disk contents of the SAM file using various techniques.
+
+Even if hackers use subterfuge techniques to discover the contents, the encrypted keys with a one-way hash make it difficult to hack. In addition, some versions have a secondary key, which makes the encryption specific to that copy of the OS.
+
+ NTLM Authentication
+NT LAN Manager (NTLM) is a default authentication scheme that performs authentication using a challenge/response strategy. Because it does not rely on any official protocol specification, there is no guarantee that it works effectively in every situation. Furthermore, it has been used in some Windows installations, where it successfully worked. NTLM authentication consists of two protocols: NTLM authentication protocol and LAN Manager (LM) authentication protocol. These protocols use different hash methodologies to store users’ passwords in the SAM database.
+
+ Kerberos Authentication
+Kerberos is a network authentication protocol that provides strong authentication for client/server applications through secret-key cryptography. This protocol provides mutual authentication, in that both the server and the user verify each other’s identity.
+Messages sent through Kerberos protocol are protected against replay attacks and eavesdropping.
+Kerberos employs the Key Distribution Center (KDC), which is a trusted third party. This consists of two logically distinct parts: an authentication server (AS) and a ticket granting server (TGS). Kerberos uses “tickets” to prove a user’s identity. 
+Microsoft has upgraded its default authentication protocol to Kerberos, which provides a stronger authentication for client/server applications than NTLM.
+
+
+Types of Password Attacks
+--------------------------
+Non-Electronic Attacks: The attacker does not need technical knowledge to crack the password, hence it is known as a non-technical attack
+ Shoulder Surfing
+ Social Engineering
+ Dumpster Diving
+
+2. Active Online Attacks: The attacker performs password cracking by directly communicating with the victim’s machine
+ Dictionary, Brute Forcing, and Rule-based Attack
+ Hash Injection Attack
+ LLMNR/NBT-NS Poisoning
+ Trojan/Spyware/Keyloggers
+
+Types of Password Attacks (Cont’d)
+----------------------------------
+Passive Online Attacks : The attacker performs password cracking without communicating with the authorizing party
+ Wire Sniffing
+ Man-in-the-Middle Attack
+ Replay Attack
+
+2. Offline Attacks : The attacker copies the target’s password file and then tries to crack passwords on his own system at a different location
+ Rainbow Table Attack (Pre-Computed Hashes)
+ Distributed Network Attack
+
+
+Types of Password Attacks
+--------------------------
+Password cracking is one of the crucial stages of system hacking. Password-cracking mechanisms often exploit otherwise legal means to gain unauthorized system access, such as  recovering a user’s forgotten password. 
+
+Classification of password attacks depends on the attacker’s actions, which are of the following four types:
+
+ Non-Electronic Attacks: This is, for most cases, the attacker’s first attempt at gaining target system passwords. Non-electronic or non-technical attacks do not require any technical knowledge about hacking or system exploitation. Techniques used to perform non-electronic attacks include shoulder surfing, social engineering, dumpster diving, etc.
+
+ Active Online Attacks: This is one of the easiest ways to gain unauthorized administrator-level system access. Here, the attacker communicates with the target machine to gain password access. Techniques used to perform active online attacks include password guessing, dictionary and brute-forcing attacks, hash injection, LLMNR/NBT-NS poisoning, use of Trojans/spyware/keyloggers, internal monologue attacks, Markov-chain attacks, Kerberos password cracking, etc.
+
+ Passive Online Attacks: A passive attack is a type of system attack that does not lead to any changes in the system. In this attack, the attacker does not have to communicate with the system, but passively monitor or record the data passing over the communication channel, to and from the system. The data are then used to break into the system. Techniques used to perform passive online attacks include wire sniffing,
+man-in-the-middle attacks, replay attacks, etc.
+
+ Offline Attacks: Offline attacks refer to password attacks in which an attacker tries to recover cleartext passwords from a password hash dump. Offline attacks are often time consuming but have a high success rate, as the password hashes can be reversed owing to their small key space and short length. Attackers use pre-computed hashes from rainbow tables to perform offline and distributed network attacks.
+
+Dictionary, Brute-Force, and Rule-based Attack
+----------------------------------------------
+
+Dictionary Attack : A dictionary file is loaded into the cracking application that runs against user accounts
+Brute Force Attack : The program tries every combination of characters until the password is broken
+Rule-based Attack : This attack is used when the attacker gets some information about the password
+
+Dictionary Attack:
+-------------------
+
+In this type of attack, a dictionary file is loaded into a cracking application that runs against user accounts. This dictionary is a text file that contains several dictionary words commonly used as passwords. The program uses every word present in the dictionary to find the password. In addition to a standard dictionary, an attackers’ dictionaries contain entries with numbers and symbols added to words (e.g., “3December!962”). Simple keyboard finger rolls (“qwer0987”), which many believe to produce random and secure passwords, are thus included in such a dictionary. Dictionary attacks are more useful than brute-force attacks, however, the former cannot be performed in systems using passphrases.
+
+This attack is applicable in two situations:
+o In cryptanalysis, to discover the decryption key for obtaining the plaintext from a ciphertext
+o In computer security, to bypass authentication and access the control mechanism of the computer by guessing passwords
+
+Methods to improve the success of a dictionary attack:
+o Use of several different dictionaries, such as technical and foreign dictionaries, which increases the number of possibilities
+o Use of string manipulation along with the dictionary (e.g., if the dictionary contains the word “system,” string manipulation creates anagrams like “metsys,” among others)
+
+Brute-Force Attack
+-------------------
+
+In a brute-force attack, attackers try every combination of characters until the password is broken. Cryptographic algorithms must be sufficiently hardened to prevent a brute force attack, which is defined by the RSA as follows: “Exhaustive key-search, or brute force search, is the basic technique for trying every possible key in turn until the correct key is identified.” 
+
+A brute-force attack is when someone tries to produce every single encryption key for data to detect the needed information. Even today, only those with enough processing power could successfully perform this type of attack.
+
+Cryptanalysis is a brute-force attack on encryption that employs a search of the keys pace. In other words, testing all possible keys is one of the attempts to recover the plaintext used to produce a particular ciphertext. The detection of a key or plaintext that is faster than a brute-force attack is one way of breaking the cipher. A cipher is secure if no method exists to break it other than a brute-force attack. In general, all ciphers are deficient in mathematical proof of security. If the user chooses keys randomly or searches randomly, the plaintext will become available on average after the system has
+tried half of all the possible keys.
+
+Some of the considerations for brute-force attacks are as follows:
+o It is a time-consuming process
+o All passwords will eventually be found
+
+Rule-based Attack
+-----------------
+
+Attackers use this type of attack when they obtain some information about the password. This is a more powerful attack than dictionary and brute-force attacks because the cracker knows the password type. For example, if the attacker knows that the password contains a two- or three-digit number, he/she can use some specific techniques to extract the password quickly.
+
+By obtaining useful information, such as the method in which numbers and/or special characters have been used, and password length, attackers can minimize the time required to crack the password and therefore enhance the cracking tool. This technique involves brute force, a dictionary, and syllable attacks.
+
+For online password-cracking attacks, an attacker will sometimes use a combination of both brute force and a dictionary. This combination falls into the categories of hybrid and syllable password-cracking attacks.
+
+o Hybrid Attack : This type of attack depends on the dictionary attack. Often, people change their passwords merely by adding some numbers to their old passwords. In this case, the program would add some numbers and symbols to the words from the dictionary to try to crack the password. For example, if the old password is “system,” then there is a chance that the person will change it to “system1” or “system2.”
+
+o Syllable Attack : Hackers use this cracking technique when passwords are not known words. Attackers use the dictionary and other methods to crack them, as well as all possible combinations of them.
+
+Password Guessing
+------------------
+Password guessing is a password-cracking technique that involves attempting to log on to the target system with different passwords manually. Guessing is the key element of manual password cracking. The attacker creates a list of all possible passwords from the information collected through social engineering or any other method and tries them manually on the victim’s machine to crack the passwords.
+
+The following are the steps involved in password guessing:
+ Find a valid user
+ Create a list of possible passwords
+ Rank passwords from high to low probability
+ Key in each password, until the correct password is discovered
+
+Hackers can crack passwords manually or by using automated tools, methods, and algorithms. They can also automate password cracking using a simple FOR loop or create a script file that tries each password in a list. These techniques are still considered manual cracking. The failure rate of this type of attack is high.
+
+Default Passwords
+-----------------
+Default passwords are those supplied by manufacturers with new equipment (e.g., switches, hubs, routers). Usually, default passwords provided by the manufacturers of password protected devices allow the user to access the device during the initial setup and then change the password. However, often an administrator will either forget to set the new password or ignore the password-change recommendation and continue using the original password. Attackers can exploit this lapse and find the default password for the target device from manufacturer websites or using online tools that show default passwords to access the target device successfully. Attackers use default passwords in the list of words or dictionary that they use to perform password-guessing attacks.
+
+The following are some of the online tools to search default passwords:
+ https://open-sez.me
+ https://www.fortypoundhead.com
+ https://cirt.net
+ http://www.defaultpassword.us
+ https://www.routerpasswords.com
+ https://default-password.info
+
+
+Trojans/Spyware/Keyloggers
+-----------------------
+A Trojan is a program that masks itself as a benign application. The software initially appears to perform a desirable or benign function, but instead steals information or harms the system. With a Trojan, attackers can gain remote access and perform various operations limited by user privileges on the target computer.
+
+Spyware is a type of malware that attackers install on a computer to secretly gather information about its users without their knowledge. Spyware hides itself from the user and can be difficult to detect.
+
+A keylogger is a program that records all user keystrokes without the user’s knowledge. Keyloggers ship the log of user keystrokes to an attacker’s machine or hide it in the victim’s machine for later retrieval. The attacker then scrutinizes the log to find passwords or other useful information that could compromise the system.
+
+An attacker installs a Trojan/spyware/keylogger on a victim’s machine to collect their usernames and passwords. These programs run in the background and send back all user credentials to the attacker.
+For example, a key logger on a victim’s computer can reveal the contents of all user emails. The following image depicts a scenario describing how an attacker gains password access using a Trojan/spyware/keylogger.
+
+
+Hash Injection/Pass-the-Hash (PtH) Attack
+------------------------------------------
+
+A hash injection/PtH attack allows an attacker to inject a compromised hash into a local session and use the hash to validate network resources 
+The attacker finds and extracts a logged-on domain admin account hash
+The attacker uses the extracted hash to log on to the domain controller
+
+Hash Injection/Pass-the-Hash (PtH) Attack:
+
+This type of attack is possible when the target system uses a hash function as part of the authentication process to authenticate its users. Generally, the system stores hash values of the credentials in the SAM database/file on a Windows computer. In such cases, the server computes the hash value of the user-submitted credentials or allows the user to input the hash value directly. The server then checks it against the stored hash value for authentication.
+
+Attackers exploit such authentication mechanisms and first exploit the target server to retrieve the hashes from the SAM databases. They then input the hashes acquired directly into the authentication mechanism to authenticate with the user’s stolen pre-computed hashes. Thus, in a hash injection/PtH attack, the attackers inject a compromised LanMan (LM) or NTLM hash into a local session and then use the hash to authenticate to the network resources. Any server or service (running on Windows, UNIX, or any other OS) using NTLM or LM authentication is susceptible to this attack. This attack can be launched on any OS, but Windows could be more vulnerable owing to its Single-Sign-On (SSO) feature that stores passwords inside the system and enables users to access all the resources with a one-time login.
+
+LLMNR/NBT-NS Poisoning:
+LLMNR and NBT-NS are the two main elements of Windows operating systems that are used to perform name resolution for hosts present on the same link
+The attacker cracks the NTLMv2 hash obtained from the victim’s authentication process
+The extracted credentials are used to log on to the host system in the network
+
+LLMNR (Link Local Multicast Name Resolution) and NBT-NS (NetBIOS Name Service) are two main elements of Windows OSs used to perform name resolution for hosts present on the same link. These services are enabled by default in Windows OSs. 
+
+When the DNS server fails to resolve name queries, the host performs an unauthenticated UDP broadcast asking all the hosts if anyone has a name that it is looking for. As the host trying to connect is following an unauthenticated and broadcast process, it becomes easy for an attacker to passively listen to a network for LLMNR (UDP port 5355) and NBT-NS (UDP port 137) broadcasts and respond to the request pretending to be a target host. After accepting a connection with a host, the attacker can utilize tools such as Responder.py or Metasploit to forward the request to a rogue server (for instance, TCP: 137) to perform an authentication process.
+
+During the authentication process, the attacker sends an NTLMv2 hash to the rogue server, which was obtained from the host trying to authenticate itself. This hash is stored in a disk and can be cracked using offline hash-cracking tools such as hash cat or John the Ripper. Once cracked, these credentials can be used to log in and gain access to the legitimate host system.
+
+Steps involved in LLMNR/NBT-NS poisoning:
+1. The user sends a request to connect to the data-sharing system, \\DataServer, which she mistakenly typed as \\DtaServr.
+2. The \\DataServer responds to the user, saying that it does not know the host named \\DtaServr.
+3. The user then performs a LLMNR/NBT-NS broadcast to find out if anyone in the network knows the host name\\DtaServr.
+4. The attacker replies to the user saying that it is \\DataServer, accepts the user NTLMv2 hash, and responds to the user with an error.
+
+Pass the Ticket Attack:
+-----------------------
+Pass the Ticket is a technique used for authenticating a user to a system that is using Kerberos without providing the user’s password
+To perform this attack, the attacker dumps Kerberos tickets of legitimate accounts using credential dumping tools
+The attacker then launches a pass the ticket attack either by stealing the ST/TGT from an end-user machine, or by stealing the ST/TGT from a compromised Authorization Server
+The attacker uses the retrieved ticket to gain unauthorized access to the target network services
+Tools such as Mimikatz, Rubeus, and Windows Credentials Editor are used by attackers to launch such attacks
+
+Pass-the-ticket is a technique used for authenticating a user to a system that is using Kerberos tickets without providing the user’s password. Kerberos authentication allows users to access services provided by remote servers without the need to provide passwords for every requested service. To perform this attack, the attacker dumps Kerberos tickets of legitimate accounts using credential dumping tools.
+
+A TGT or ST can be captured based on the level of access permitted to a client. Here, the ST permits access to specific resources, and the TGT is used to send a request to the TGS for the ST to access all the services the client has been authorized to access. Silver Tickets are captured for resources that use Kerberos for the authentication process and can be used to create tickets to call a specific service and access the system that offers the service.
+
+Golden tickets are captured for the domain with the KDS KRBTGT NTLM hash that allows the creation of TGTs for any profile in the Active Directory.
+
+Attackers launch pass-the-ticket attacks either by stealing the ST/TGT from an end-user machine and using it to disguise themselves as a valid user, or by stealing the ST/TGT from a compromised AS. After obtaining one of these tickets, an attacker can gain unauthorized access to the network services and search for additional permissions and critical data.
+Attackers use tools such as Mimikatz, Rubeus, Windows Credentials Editor, etc. to launch passthe-ticket attacks.
+
+Wire Sniffing
+-------------
+
+Attackers run packet sniffer tools on the local area network (LAN) to access and record the raw network traffic
+The captured data may include sensitive information such as passwords (FTP, rlogin sessions, etc.) and emails
+Sniffed credentials are used to gain unauthorized access to the target system
+
+Packet sniffing is a form of wire sniffing or wiretapping in which hackers sniff credentials during transit by capturing Internet packets. Attackers rarely use sniffers to perform this type of attack. With packet sniffing, an attacker can gain passwords to applications such as email, websites, SMB, FTP, rlogin sessions, or SQL. As sniffers run in the background, the victim remains unaware of the sniffing.
+
+As sniffers gather packets at the data link layer, they can grab all the packets on the LAN of the machine running the sniffer program. This method is relatively hard to perpetrate and computationally complicated. This is because a network with a hub implements a broadcast medium that all systems share on the LAN. The LAN sends the data to all machines connected to it. If an attacker runs a sniffer on one system on the LAN, he/she can gather data sent to and from any other system on the LAN. The majority of sniffer tools are ideally suited to sniff data in a hub environment. These tools are passive sniffers, as they passively wait for data transfer before capturing the information. They are efficient at imperceptibly gathering data from the LAN. The captured data may include passwords sent to remote systems during FTP, rlogin sessions, and electronic mail. The attacker uses these sniffed credentials to gain access to the target system. There are a variety of tools available on the Internet for passive wire sniffing.
+
+Man-in-the-Middle and Replay Attacks
+------------------------------------
+In an MITM attack, the attacker acquires access to the communication channels between the victim and the server to extract the information needed
+In a replay attack, packets and authentication tokens are captured using a sniffer. After the relevant information is extracted, the tokens are placed back on the network to gain access
+
+Considerations:
+ Relatively hard to perpetrate
+ Must be trusted by one or both sides
+ Can sometimes be broken by invalidating traffic
+
+Man-in-the-Middle and Replay Attacks : 
+When two parties are communicating, a man-in-the-middle (MITM) attack can take place, in which a third party intercepts a communication between the two parties without their knowledge. The third party eavesdrops on the traffic and then passes it along. To do this, the “man in the middle” has to sniff from both sides of the connection simultaneously. In an MITM attack, the attacker acquires access to the communication channels between the victim and server to extract the information. This type of attack is often used in telnet and wireless technologies. It is not easy to implement such attacks owing to the TCP sequence numbers and the speed of the communication. This method is relatively hard to perpetrate and can sometimes be broken by invalidating the traffic.
+
+In a replay attack, packets and authentication tokens are captured using a sniffer. After the relevant information is extracted, the tokens are placed back on the network to gain access. The attacker uses this type of attack to replay bank transactions or similar types of data transfer, in the hope of replicating and/or altering activities, such as banking deposits or transfers.
+
+
+Rainbow Table Attack:
+---------------------
+A rainbow table attack uses the cryptanalytic time–memory trade-off technique, which requires less time than other techniques. It uses already-calculated information stored in memory to crack the encryption. In the rainbow table attack, the attacker creates a table of all the possible passwords and their respective hash values, known as a rainbow table, in advance. Attackers use tools such as Rainbow Crack to perform rainbow table attack.
+
+ Rainbow Table: A rainbow table is a precomputed table that contains word lists like dictionary files and brute-force lists and their hash values. It is a lookup table specially used in recovering a plaintext password from a ciphertext. The attacker uses this table to look for the password and tries to recover it from password hashes.
+
+ Computed Hashes: An attacker computes the hash for a list of possible passwords and compares it to the pre-computed hash table (rainbow table). If attackers find a match, they can crack the password.
+
+ Compare the Hashes: An attacker captures the hash of a password and compares it with the precomputed hash table. If a match is found, then the password is cracked. It is easy to recover passwords by comparing captured password hashes to the pre-computed tables.
+
+Examples of pre-computed hashes:
+
+1qazwed -- 4259cc34599c530b28a6a8f225d668590
+hh021da -- c744b1716cbf8d4dd0ff4ce31a177151
+9da8dasf -- 3cd696a8571a843cda453a229d741843
+sodifo8sf -- c744b1716cbf8d4dd0ff4ce31a177151
+
+Discuss Password Cracking Tools
+-------------------------------
+
+Password-cracking tools allow you to reset unknown or lost Windows local administrator, domain administrator, and other user account passwords. In the case of forgotten passwords, it even allows users instant access to their locked computer without reinstalling Windows. Attackers can use password-cracking tools to crack the passwords of the target system. This section discusses some of the popular password cracking tools.
+
+Password-Cracking Tools: L0phtCrack and ophcrack:
+L0phtCrack : A tool designed to audit passwords and recover applications 
+ophcrack : A Windows password cracker based on rainbow tables. It comes with a Graphical User Interface and runs on multiple platforms
+
+ L0phtCrack
+Source: https://www.l0phtcrack.com
+L0phtCrack is a tool designed to audit passwords and recover applications. It recovers lost Microsoft Windows passwords with the help of a dictionary, hybrid, rainbow table, and brute-force attacks, and it also checks the strength of the password. As shown in the screenshot, attackers use L0phtCrack to crack the password of the target to gain access to the system.
+
+ ophcrack
+Source: https://ophcrack.sourceforge.io
+ophcrack is a Windows password-cracking tool that uses rainbow tables for cracking passwords. It comes with a graphical user interface (GUI) and runs on different OSs such as Windows, Linux/UNIX, etc. As shown in the screenshot, attackers use ophcrack to perform brute-force attacks and crack password hashes of the target system.
+
+ Rainbow Crack : Rainbow Crack cracks hashes with rainbow tables. It uses a time-memory tradeoff algorithm to crack hashes
+ Rainbow Crack
+Source: http://project-rainbowcrack.com
+RainbowCrack cracks hashes with rainbow tables, using a time–memory trade-off algorithm. A traditional brute-force cracker cracks hash in a manner that is different from that followed by a time–memory-tradeoff hash cracker. The brute-force hash cracker tries all possible plaintexts one after the other during cracking. In contrast, Rainbow Crack pre-computes all the possible plaintext hash pairs in the selected hash algorithm, charset, and plaintext length in advance and stores them in a “rainbow table” file. It may take a long time to pre-compute the tables, but once the pre-computation is finished, it is possible to easily and quickly crack the ciphertext in the rainbow tables. As shown in the screenshot, attackers use Rainbow Crack to crack the password hashes of the target system.
+
+Password Cracking Countermeasures:
+----------------------------------
+Disallow use of the same password during a password change
+Disallow password sharing
+Disallow the use of passwords that can be found in a dictionary
+Do not use cleartext protocols and protocols with weak encryption
+Set the password change policy to 30 days
+Do not use any system default passwords
+Make passwords hard to guess by requiring 8-12 alphanumeric characters consisting of a combination of uppercase and lowercase letters, numbers, and symbols
+Ensure that applications neither store passwords in memory nor write them to disks in clear text
+Use a random string (salt) as a prefix or suffix to the password before encryption
+Disallow the use of passwords such as date of birth, spouse, child’s, or pet’s name 
+Lockout an account subjected to too many incorrect password guesses
+Use two-factor or multi-factor authentication, for example, using CAPTCHA to prevent automated attacks 
+
+
+Discuss Password Cracking Countermeasures:
+The best practices to protect against password cracking are listed as follows:
+ Enable information security audit to monitor and track password attacks.
+ Do not use the same password during the password change.
+ Do not share passwords.
+ Do not use passwords that can be found in a dictionary.
+ Do not use cleartext protocols or protocols with weak encryption.
+ Set the password change policy to 30 days.
+ Avoid storing passwords in an unsecured location.
+ Do not use any system’s default passwords.
+ Make passwords hard to guess by using 8–12 alphanumeric characters, with a combination of upper- and lower-case letters, numbers, and symbols. This is because strong passwords are hard to guess. Therefore, the more complex the password, the less vulnerable it is to attacks.
+ Ensure that applications neither store passwords to memory nor write them to disk in cleartext. Passwords are always vulnerable to theft if they are stored in memory. Once the password is known, it is extremely easy for attackers to escalate their rights in the application.
+ Use a random string (salt) as a password prefix or suffix before performing encryption. This nullifies pre-computation and memorization. Because the salt is usually different for each individual, it is impractical for attackers to construct tables with a single encrypted version of each candidate password. UNIX systems typically use a 12-bit set.
+ Never use personal information (e.g., birth date, or a spouse’s, child’s, or pet’s name) to create passwords. Otherwise, it becomes quite easy for those close to you to crack your passwords.
+ Monitor the server‘s logs for brute-force attacks on user accounts. Although brute-force attacks are difficult to stop, they are easily detectable if the webserver log is monitored. For each unsuccessful login attempt, an HTTP 401 status code is recorded in the web server logs.
+ Lock out those accounts that were subjected to too many incorrect password guesses. This provides protection against brute-force and guessing attacks.
+ Perform a periodic audit of passwords in the organization.
+ Check any suspicious application that stores passwords in memory or writes them to disk.
+ Unpatched systems can reset passwords during buffer overflow or denial-of-service attacks. Make sure to update the system.
+ Examine whether the account is in use, deleted, or disabled. Disable the user account if multiple failed login attempts are detected.
+ Enable account lockout with a certain number of attempts, counter time, and lockout duration.
+ Make the system BIOS password protected, particularly on devices that are susceptible to physical threats, such as servers and laptops.
+ Use two-factor or multi-factor authentication, for example, use CAPTCHA to prevent automated attacks on critical information systems.
+ Secure and control physical access to systems to prevent offline password attacks.
+ Ensure password database files are encrypted and accessible only by system administrators.
+ Mask the display of passwords onscreen to avoid shoulder-surfing attacks.
+
+
+Module Summary
+--------------
+
+This module has discussed password cracking and password complexity. It has also covered the Microsoft authentication mechanisms. Apart from this, various types of password attacks were also discussed, and it demonstrated how to use password cracking tools. Finally, the module ended with a detailed discussion on various countermeasures against password attacks. In the next module, we will discuss in detail the various social engineering techniques and countermeasures. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
